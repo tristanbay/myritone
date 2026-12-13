@@ -13,6 +13,23 @@
 #define MYRI_CHANNEL_COUNT 16
 #define MYRI_COLOR_CH 3
 
+/*** absolute frequency mapping data ***/
+
+typedef struct myri_pitch_s // absolute pitch data with equave number baked into the name
+{
+	double freq; // the absolute frequency of the pitch in hz
+	char name[MYRI_STR_MAX]; // absolute pitch name
+	uint8_t color[MYRI_COLOR_CH]; // color[0] -> red, color[1] -> green, color[2] -> blue
+} myri_pitch_t;
+
+typedef struct myri_tuning_s // how each note in each channel should be tuned/named/colored
+{
+	char title[MYRI_STR_MAX]; // tuning title
+	myri_pitch_t pitches[MYRI_CHANNEL_COUNT][MYRI_CHANNEL_SIZE]; // pitch data
+} myri_tuning_t;
+
+/*** relative note data ***/
+
 typedef struct myri_ratio_s
 {
 	int64_t n;
@@ -38,20 +55,18 @@ typedef struct myri_scale_s // internal scale data structure
 	uint8_t used_channels; // how many channels are used (up to 16)
 	myri_ratio_t equave_ji, equave_ed; // what interval to repeat the scale at
 	myri_note_t data[MYRI_CHANNEL_COUNT][MYRI_CHANNEL_SIZE]; // scale note data
+	
+	myri_tuning_t* tuning; // pointer to tuning structure generated from scale data
 } myri_scale_t;
 
-typedef struct myri_pitch_s // absolute pitch data with equave number baked into the name
-{
-	double freq; // the absolute frequency of the pitch in hz
-	char name[MYRI_STR_MAX]; // absolute pitch name
-	uint8_t color[MYRI_COLOR_CH]; // color[0] -> red, color[1] -> green, color[2] -> blue
-} myri_pitch_t;
+/*** functions ***/
 
-typedef struct myri_tuning_s // how each note in each channel should be tuned/named/colored
+bool myri_read_scale(myri_scale_t* scale) // returns false on failure
 {
-	char title[MYRI_STR_MAX]; // tuning title
-	myri_pitch_t pitches[MYRI_CHANNEL_COUNT][MYRI_CHANNEL_SIZE];
-} myri_tuning_t;
+	FILE* input;
+}
+
+/**** old parser code *****
 
 char* myri_trim_beginning(char* str)
 { // trims leading whitespace
@@ -305,5 +320,7 @@ myri_scale_t myri_read_scale(FILE* scale_in, bool* success) // bool arg in case 
 		return null_scale;
 	return scale;
 }
+
+*/
 
 #endif

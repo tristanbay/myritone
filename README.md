@@ -40,5 +40,5 @@ Not tested on Windows
 
 ## Third-Party Credits
 
-[PackCC by Arihiro Yoshida (arithy)](https://github.com/arithy/packcc)
+[PackCC by Arihiro Yoshida (arithy)](https://github.com/arithy/packcc)  
 *Licensed under the MIT License; used to generate the parser code*

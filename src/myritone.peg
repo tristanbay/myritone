@@ -1,0 +1,8 @@
+%prefix "myri_parser"
+%auxil myri_scale_t*
+
+%header {
+#include "myritone.h"
+}
+
+
