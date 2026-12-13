@@ -291,9 +291,6 @@ myri_scale_t myri_read_scale(FILE* scale_in, bool* success) // bool arg in case 
 	strncpy(scale.title, buf, MYRI_STR_MAX); // get title
 	if (!myri_comment_check(buf, scale_in))
 		return null_scale;
-	if (buf[0] == '@') {
-		if (
-	}
 	if (!myri_get_rest_of_header(buf, &scale)) // get # of notes and channels, and equave
 		return null_scale;
 	if (!myri_get_notes(scale_in, buf, &scale)) // get notes
