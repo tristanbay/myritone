@@ -19,21 +19,31 @@ typedef struct myri_ratio_s
 	uint64_t d;
 } myri_ratio_t;
 
-typedef struct myri_note_s
+typedef struct myri_note_s // internal note data structure
 { // arbitrary cent values stored as ji = 2/1 and ed = x/1200
 	myri_ratio_t ji, ed; // ji for just ratio, ed to logarithmically divide it
 	char name[MYRI_STR_MAX]; // note name
 	uint8_t color[MYRI_COLOR_CH]; // 1st element is red channel, 2nd is green, 3rd is blue
 } myri_note_t;
 
-typedef struct myri_scale_s
+typedef struct myri_scale_s // internal scale data structure
 {
 	char title[MYRI_STR_MAX]; // scale title
+	uint8_t starting_note; // default note number that the scale starts on
+	uint8_t starting_channel; // default channel number that the scale starts on
+	double reference_freq;	// reference frequency
+	uint8_t reference_note; // note number that reference frequency is on
+	uint8_t reference_channel; // channel number that reference frequency is on
 	uint8_t used_notes; // how many notes are used per channel (up to 128)
 	uint8_t used_channels; // how many channels are used (up to 16)
 	myri_ratio_t equave_ji, equave_ed; // what interval to repeat the scale at
 	myri_note_t data[MYRI_CHANNEL_SIZE][MYRI_CHANNEL_COUNT]; // scale note data
 } myri_scale_t;
+
+typedef struct myri_tuning_s // how each note in each channel should be tuned/named/colored
+{
+
+} myri_tuning_t;
 
 char* myri_trim_beginning(char* str)
 { // trims leading whitespace
@@ -281,6 +291,9 @@ myri_scale_t myri_read_scale(FILE* scale_in, bool* success) // bool arg in case 
 	strncpy(scale.title, buf, MYRI_STR_MAX); // get title
 	if (!myri_comment_check(buf, scale_in))
 		return null_scale;
+	if (buf[0] == '@') {
+		if (
+	}
 	if (!myri_get_rest_of_header(buf, &scale)) // get # of notes and channels, and equave
 		return null_scale;
 	if (!myri_get_notes(scale_in, buf, &scale)) // get notes
