@@ -23,7 +23,7 @@ typedef struct myri_note_s // internal note data structure
 { // arbitrary cent values stored as ji = 2/1 and ed = x/1200
 	myri_ratio_t ji, ed; // ji for just ratio, ed to logarithmically divide it
 	char name[MYRI_STR_MAX]; // note name
-	uint8_t color[MYRI_COLOR_CH]; // 1st element is red channel, 2nd is green, 3rd is blue
+	uint8_t color[MYRI_COLOR_CH]; // color[0] -> red, color[1] -> green, color[2] -> blue
 } myri_note_t;
 
 typedef struct myri_scale_s // internal scale data structure
@@ -37,12 +37,20 @@ typedef struct myri_scale_s // internal scale data structure
 	uint8_t used_notes; // how many notes are used per channel (up to 128)
 	uint8_t used_channels; // how many channels are used (up to 16)
 	myri_ratio_t equave_ji, equave_ed; // what interval to repeat the scale at
-	myri_note_t data[MYRI_CHANNEL_SIZE][MYRI_CHANNEL_COUNT]; // scale note data
+	myri_note_t data[MYRI_CHANNEL_COUNT][MYRI_CHANNEL_SIZE]; // scale note data
 } myri_scale_t;
+
+typedef struct myri_pitch_s // absolute pitch data with equave number baked into the name
+{
+	double freq; // the absolute frequency of the pitch in hz
+	char name[MYRI_STR_MAX]; // absolute pitch name
+	uint8_t color[MYRI_COLOR_CH]; // color[0] -> red, color[1] -> green, color[2] -> blue
+} myri_pitch_t;
 
 typedef struct myri_tuning_s // how each note in each channel should be tuned/named/colored
 {
-
+	char title[MYRI_STR_MAX]; // tuning title
+	myri_pitch_t pitches[MYRI_CHANNEL_COUNT][MYRI_CHANNEL_SIZE];
 } myri_tuning_t;
 
 char* myri_trim_beginning(char* str)
@@ -257,20 +265,20 @@ bool myri_get_notes(FILE* input, char* buf, myri_scale_t* scale)
 				strncpy(name, temp_str, MYRI_STR_MAX);
 			}
 			if (!myri_get_note_ratios(note, // add scale note data to note struct
-					&(scale->data[nt][ch].ji), &(scale->data[nt][ch].ed))) {
+					&(scale->data[ch][nt].ji), &(scale->data[ch][nt].ed))) {
 				return false;
 			}
-			strncpy(scale->data[nt][ch].name, name, MYRI_STR_MAX); // add name
+			strncpy(scale->data[ch][nt].name, name, MYRI_STR_MAX); // add name
 			delim = myri_first_space(color);
 			if (delim)
 				delim = '\0';
 			if (sscanf(color, "%2hhx%2hhx%2hhx",
-					&(scale->data[nt][ch].color[0]),
-					&(scale->data[nt][ch].color[1]),
-					&(scale->data[nt][ch].color[2])) != 3) {
-				scale->data[nt][ch].color[0] = 255; // if invalid color format, use white
-				scale->data[nt][ch].color[1] = 255;
-				scale->data[nt][ch].color[2] = 255;
+					&(scale->data[ch][nt].color[0]),
+					&(scale->data[ch][nt].color[1]),
+					&(scale->data[ch][nt].color[2])) != 3) {
+				scale->data[ch][nt].color[0] = 255; // if invalid color format, use white
+				scale->data[ch][nt].color[1] = 255;
+				scale->data[ch][nt].color[2] = 255;
 			}
 		}
 	}

@@ -18,7 +18,7 @@ void print_scale(myri_scale_t scale)
 	for (uint8_t i = 0; i < scale.used_channels; ++i) {
 		for (uint8_t j = 0; j < scale.used_notes; ++j) {
 			printf("Ch %02d Nt %03d:\t", i + 1, j + 1);
-			print_note(scale.data[j][i]);
+			print_note(scale.data[i][j]);
 		}
 		printf("\n");
 	}
