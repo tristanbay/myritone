@@ -37,3 +37,8 @@ On Linux and (likely) macOS, etc.:
 - A test scale file is included as an input file example
 
 Not tested on Windows
+
+## Third-Party Credits
+
+[PackCC by Arihiro Yoshida (arithy)](https://github.com/arithy/packcc)
+*Licensed under the MIT License; used to generate the parser code*
